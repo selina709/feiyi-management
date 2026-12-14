@@ -39,9 +39,9 @@ async function initAdmin() {
     const [rows] = await pool.query('SELECT * FROM admin WHERE username = ?', ['admin']);
     if (rows.length === 0) {
       const salt = await bcrypt.genSalt(10);
-      const hash = await bcrypt.hash('308215', salt);
+      const hash = await bcrypt.hash('123456', salt);
       await pool.query('INSERT INTO admin (username, password) VALUES (?, ?)', ['admin', hash]);
-      console.log('默认管理员已创建：admin / 308215');
+      console.log('默认管理员已创建：admin / 123456');
     }
   } catch (err) {
     console.error('初始化失败:', err.message);
@@ -52,5 +52,5 @@ async function initAdmin() {
 app.listen(PORT, async () => {
   console.log(`后端服务运行在 http://localhost:${PORT}`);
   await initAdmin();
-  console.log('默认账号：admin / 308215');
+  console.log('默认账号：admin / 123456');
 });
