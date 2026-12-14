@@ -6,9 +6,10 @@ const auth = require('../middleware/auth');
 // 获取非遗列表（分页+分类筛选+年代筛选）- 公开
 router.get('/', async (req, res) => {
   try {
-    let { page = 1, pageSize = 10, category_id, era } = req.query;
+    let { page = 1, pageSize = 10, category_id, era, keyword = '' } = req.query;
     page = parseInt(page);
     pageSize = parseInt(pageSize);
+    keyword = String(keyword || '').trim();
     
     // 分页上限：最多100条
     if (pageSize > 100) pageSize = 100;
@@ -27,6 +28,11 @@ router.get('/', async (req, res) => {
     if (era) {
       sql += ' AND era = ?';
       params.push(era);
+    }
+    // 项目名称关键词搜索，参数化查询防止注入
+    if (keyword) {
+      sql += ' AND title LIKE ?';
+      params.push(`%${keyword}%`);
     }
     
     // 查询总数

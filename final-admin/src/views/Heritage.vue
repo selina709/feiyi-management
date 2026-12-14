@@ -35,7 +35,15 @@
 
     <div class="page-card">
       <div class="page-header">
-        <el-input v-model="keyword" placeholder="搜索项目名称" style="width:300px" clearable />
+        <el-input
+          v-model="keyword"
+          placeholder="搜索项目名称"
+          style="width:300px"
+          clearable
+          @input="handleKeywordInput"
+          @keyup.enter="doSearch"
+          @clear="doSearch"
+        />
         <el-button type="primary" @click="openDialog()" class="add-btn">
           <span>+ 新增非遗</span>
         </el-button>
@@ -145,8 +153,21 @@ const form = ref({
 const today = new Date().toLocaleDateString('zh-CN').replace(/\//g, ' · ')
 
 const getList = async () => {
-  const res = await request.get('/heritage', { params: query.value })
+  const res = await request.get('/heritage', {
+    params: { ...query.value, keyword: keyword.value.trim() }
+  })
   tableData.value = res.data
+}
+
+let searchTimer = null
+const doSearch = () => {
+  clearTimeout(searchTimer)
+  query.value.page = 1
+  getList()
+}
+const handleKeywordInput = () => {
+  clearTimeout(searchTimer)
+  searchTimer = setTimeout(doSearch, 300)
 }
 
 // 统计数据：额外请求一次全量数据（后端分页上限 100 条）后真实计算，不使用假数据
