@@ -94,3 +94,15 @@ git remote add origin https://gitee.com/你的用户名/仓库名.git
 git push -u origin main
 git push origin develop
 ```
+
+
+## 五、本仓库提交历史示例
+
+本仓库按上述规范维护，历史中可见以下流程：
+
+- `main` 分支：初始骨架提交（chore）
+- `develop` 分支：从 main 切出，承载各模块功能提交（feat / docs）
+- `feature-xxx` 分支：从 develop 切出开发单一功能，完成后合并回 develop 并删除
+- 最终由 develop 合并回 main，形成可演示的稳定版
+
+查看分支图：`git log --graph --oneline --all`
