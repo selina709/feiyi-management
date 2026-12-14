@@ -8,7 +8,7 @@ import { getMock } from './mockData'
 const BASE_URL = 'http://localhost:3000/api'
 // #endif
 // #ifndef H5
-const BASE_URL = 'http://192.168.1.164:3000/api'
+const BASE_URL = 'http://192.168.43.195:3000/api'
 // #endif
 
 export function request(options) {
