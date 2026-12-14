@@ -1,0 +1,96 @@
+# Git 分支与提交规范
+
+本文档约定本项目的分支模型与提交信息格式，对应考核要求"建立 Git 仓库，约定分支规范（main / develop / feature-xxx）与提交信息格式"。
+
+## 一、分支模型
+
+| 分支 | 作用 | 是否可删 | 说明 |
+|------|------|----------|------|
+| `main` | 稳定主线，随时可运行、可演示 | 否（保护分支） | 只接收来自 `develop` 的合并，不直接提交功能代码 |
+| `develop` | 开发主线，汇集所有已完成功能 | 否 | 日常开发基于它切出 feature 分支 |
+| `feature-xxx` | 功能分支，一个功能一条分支 | 是（合并后删除） | 命名格式 `feature-功能名`，如 `feature-heritage-list` |
+| `fix-xxx` | 修复分支，用于线上问题修复 | 是（合并后删除） | 命名格式 `fix-问题描述`，如 `fix-category-filter` |
+
+### 分支流转
+
+```
+main ────●──────────────●────────────●── (稳定版，可演示)
+          \            /            /
+           ●──●──●─────●            │
+        develop (开发主线)           │
+              \                    /
+               ●──●  feature-xxx ──●  (功能完成后合并回 develop，再合并回 main)
+```
+
+**操作顺序**：
+
+```bash
+# 1. 从 develop 切功能分支
+git checkout develop
+git checkout -b feature-heritage-list
+
+# 2. 在功能分支上开发并提交
+git add .
+git commit -m "feat: 新增非遗列表接口"
+
+# 3. 功能完成，切回 develop 合并
+git checkout develop
+git merge --no-ff feature-heritage-list
+
+# 4. 删除已合并的功能分支
+git branch -d feature-heritage-list
+
+# 5. develop 稳定后合并回 main
+git checkout main
+git merge --no-ff develop
+```
+
+## 二、提交信息格式
+
+采用 Conventional Commits 规范：
+
+```
+<类型>: <简短描述>
+```
+
+**类型取值**：
+
+| 类型 | 含义 | 示例 |
+|------|------|------|
+| `feat` | 新增功能 | `feat: 新增非遗列表接口` |
+| `fix` | 修复问题 | `fix: 修复真机分类筛选失效` |
+| `docs` | 文档变更 | `docs: 补充需求与设计说明书` |
+| `style` | 样式/格式调整 | `style: 统一新中式视觉主题` |
+| `refactor` | 重构（不改功能） | `refactor: 抽取请求封装模块` |
+| `perf` | 性能优化 | `perf: 首页分类改为本地缓存筛选` |
+| `test` | 测试相关 | `test: 补充接口自测用例` |
+| `chore` | 构建/配置/依赖 | `chore: 初始化项目仓库` |
+
+**硬性要求**：
+
+- 类型后用英文冒号 `:` + 一个空格
+- 描述用中文，动词开头，不超过 50 字
+- 一次提交只做一件事，不混合多个无关改动
+
+## 三、本仓库约定
+
+- 仓库根目录：`vue-work/`（后端、PC 端、移动端、文档统一在一个仓库）
+- 保护分支：`main` 不允许直接 push，所有改动走 `develop` → `main`
+- 提交前自查：不提交 `node_modules/`、`dist/`、`.env`（含数据库密码）、Office 临时文件
+- 数据库密码通过环境变量 `DB_PASSWORD` 配置，见 `final-server/.env.example`
+
+## 四、远程仓库地址
+
+> 【待填】推送到远程仓库后，把仓库地址写在这里，并填进实验报告的"Git 仓库地址"一栏。
+
+推送步骤（以 Gitee 为例）：
+
+```bash
+# 1. 在 Gitee 网页端创建空仓库，复制 HTTPS 地址
+# 2. 本地关联远程
+git remote add origin https://gitee.com/你的用户名/仓库名.git
+
+# 3. 推送 main 和 develop
+git push -u origin main
+git push origin develop
+```

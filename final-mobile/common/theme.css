@@ -1,0 +1,62 @@
+/* 移动端全局主题 · 新中式 */
+.ink-bg { background: #211D19; }
+.cinnabar { color: #B23A2E; }
+.gold { color: #C6A664; }
+.muted { color: #948B80; }
+
+.serif { font-family: 'Songti SC', 'STSong', 'SimSun', serif; }
+
+.page-wrap {
+  min-height: 100vh;
+  background: #F8F5EF;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.card {
+  background: #FFFFFF;
+  border: 1rpx solid #E8E1D5;
+  border-radius: 10rpx;
+  padding: 28rpx;
+  box-sizing: border-box;
+}
+
+.section-title {
+  font-family: 'Songti SC', 'STSong', 'SimSun', serif;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #211D19;
+  letter-spacing: 2rpx;
+}
+
+.section-sub {
+  font-family: Georgia, serif;
+  font-size: 20rpx;
+  color: #948B80;
+  letter-spacing: 2rpx;
+}
+
+.tag-cinnabar {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  background: rgba(178,58,46,.1);
+  color: #B23A2E;
+  border-radius: 4rpx;
+  font-size: 20rpx;
+}
+
+.tag-gold {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  background: rgba(198,166,100,.18);
+  color: #96762F;
+  border-radius: 4rpx;
+  font-size: 20rpx;
+}
+
+.empty-tip {
+  text-align: center;
+  color: #948B80;
+  font-size: 26rpx;
+  padding: 80rpx 0;
+}

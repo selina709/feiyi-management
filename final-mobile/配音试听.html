@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数字人配音试听</title>
+<style>
+  :root{--ink:#1c1917;--cinnabar:#b23a2e;--gold:#c9a961;--paper:#f6f1e7;--muted:#948b80}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);font-family:"Songti SC","SimSun",serif;color:var(--ink);padding:32px 18px}
+  .wrap{max-width:720px;margin:0 auto}
+  h1{font-size:28px;margin:0 0 6px;letter-spacing:2px}
+  .sub{font-family:Georgia,serif;color:var(--cinnabar);letter-spacing:4px;font-size:12px;margin-bottom:8px}
+  .desc{color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:24px}
+  .item{background:#fff;border:1px solid #e8e1d5;border-left:4px solid var(--cinnabar);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .name{font-size:18px;font-weight:700}
+  .no{font-family:Georgia,serif;color:var(--gold);font-size:13px;margin-right:8px}
+  audio{width:100%;margin-top:12px}
+  .meta{font-size:12px;color:var(--muted);margin-top:8px}
+  .tip{background:#fff;border:1px dashed var(--gold);border-radius:10px;padding:14px 18px;font-size:13px;line-height:1.9;color:#4a4239;margin-top:22px}
+  .tip b{color:var(--cinnabar)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>数字人配音试听</h1>
+  <div class="sub">AIGC VOICE · edge-tts 晓晓女声</div>
+  <div class="desc">4 段配音已生成并接入移动端数字人讲解页。点下方播放条试听音色与语速。</div>
+
+  <div class="item"><div class="row"><div class="name"><span class="no">01</span>剪纸艺术</div></div>
+    <audio controls src="static/audio/剪纸艺术.mp3"></audio>
+    <div class="meta">唐代 · 约 20 秒</div></div>
+
+  <div class="item"><div class="row"><div class="name"><span class="no">02</span>皮影戏</div></div>
+    <audio controls src="static/audio/皮影戏.mp3"></audio>
+    <div class="meta">汉代 · 约 22 秒</div></div>
+
+  <div class="item"><div class="row"><div class="name"><span class="no">03</span>油纸伞</div></div>
+    <audio controls src="static/audio/油纸伞.mp3"></audio>
+    <div class="meta">宋代 · 约 18 秒</div></div>
+
+  <div class="item"><div class="row"><div class="name"><span class="no">04</span>苏绣</div></div>
+    <audio controls src="static/audio/苏绣.mp3"></audio>
+    <div class="meta">清代 · 约 18 秒</div></div>
+
+  <div class="tip">
+    <b>手机上怎么听：</b>回 HBuilderX 重新运行到手机，进「讲解」Tab，点任一讲解项即开始播放对应配音，同时舞台从立绘切换成文物图。<br>
+    <b>换音色／语速：</b>告诉我想换成男声（云希/云阳）或调整快慢，我重新生成，文件名不变、代码不用动。
+  </div>
+</div>
+</body>
+</html>

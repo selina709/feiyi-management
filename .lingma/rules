@@ -1,0 +1,61 @@
+# 项目统一开发规范（PC 管理端 / uni-app 移动端共用）
+
+本规范由两端共同遵守，确保命名、样式与错误处理口径一致。修改本文件需同步通知两端开发者。
+
+## 一、技术栈
+
+- PC 管理端：Vue 3 + Element Plus + Vite
+- 移动端：uni-app（Vue 3 语法）
+- 后端：Express + MySQL（mysql2）
+- 两端共用同一套后端接口，接口约定以《需求与设计说明书》为准
+
+## 二、命名规范
+
+- 组件文件名：PascalCase，如 `Heritage.vue`、`Category.vue`
+- 页面目录（移动端）：小写连字符，如 `pages/timeline/timeline.vue`
+- 变量与函数：camelCase，如 `loadList`、`currentCat`
+- 常量：UPPER_SNAKE_CASE，如 `BASE_URL`
+- CSS 类名：kebab-case，如 `subtitle-card`、`topic-item`
+- 数据库字段：小写下划线，如 `category_id`、`view_count`
+
+## 三、样式规范（新中式主题）
+
+- 主色：朱砂红 `#B23A2E`
+- 深墨 `#1C1917` / 宣纸 `#F6F1E7` / 鎏金 `#C9A961`
+- 标题使用宋体衬线（`Songti SC` / `SimSun`），英文副标题用 Georgia
+- PC 端通过 `src/theme.css` 覆盖 Element Plus 变量；移动端通过 `common/theme.css` 统一
+- 禁止在组件内硬编码与主题冲突的颜色值
+
+## 四、接口请求规范
+
+- 统一通过请求封装发起（PC：axios 封装；移动端：`utils/request.js`）
+- 响应统一解包 `{ code, message, data }`，`code === 200` 视为成功
+- 请求失败统一 Toast 提示，禁止静默失败
+- 移动端真机地址用电脑局域网 IP，H5 用 localhost，通过条件编译区分
+- 网络异常时移动端降级到本地兜底数据，保证展示不中断
+
+## 五、错误处理规范
+
+- 所有异步请求必须 try-catch，捕获后 console.warn 并记录上下文
+- 后端错误统一返回 `{ code, message }`，不暴露堆栈与数据库细节
+- 鉴权失败返回 401，限流返回 429，参数错误返回 400
+- 前端不得直接把后端原始错误文案展示给用户，需转为友好提示
+
+## 六、Git 规范
+
+- 分支：`main`（稳定版）/ `develop`（开发）/ `feature-xxx`（功能分支）
+- 提交信息格式：`feat: 新增商品列表接口`、`fix: 修复移动端网络错误`、`docs: 补充测试报告`
+- 提交前确认 `npm run build` 通过（PC 端）
+
+## 七、AIGC 素材规范
+
+- 所有 AI 生成素材必须登记到 `docs/prompts.md`（提示词、工具、时间）
+- 素材来源与授权登记到 `docs/素材来源与授权清单.md`
+- 图片优先 WebP 格式，音频 96kbps MP3
+- 使用 AI 素材的页面需添加可见的「AI 生成」标识
+
+## 八、答辩规范
+
+- 每位成员须能讲解自己负责模块的代码与功能
+- 现场随机提问代码实现细节，须能解释自己提交的代码
+- 《AI 使用声明》须如实填写使用环节、提示词与人工修改内容

@@ -1,0 +1,210 @@
+/* ============================================================
+   非遗文化管理系统 · 新中式全局主题
+   仅覆盖视觉变量与组件外观，不改动任何业务逻辑
+   配色：墨色 #211D19 / 宣纸 #F8F5EF / 朱砂 #B23A2E / 鎏金 #C6A664
+   ============================================================ */
+
+:root {
+  /* 主色：朱砂 */
+  --el-color-primary: #b23a2e;
+  --el-color-primary-light-3: #c2553f;
+  --el-color-primary-light-5: #d17a68;
+  --el-color-primary-light-7: #e0a395;
+  --el-color-primary-light-8: #e9c0b6;
+  --el-color-primary-light-9: #f5e3df;
+  --el-color-primary-dark-2: #9a2f24;
+
+  /* 语义色 */
+  --el-color-success: #5e7a6b;
+  --el-color-warning: #c6a664;
+  --el-color-danger: #b23a2e;
+  --el-color-info: #8a8178;
+
+  /* 文字与边框 */
+  --el-text-color-primary: #332d26;
+  --el-text-color-regular: #4a4239;
+  --el-text-color-secondary: #948b80;
+  --el-text-color-placeholder: #b3aaa0;
+  --el-border-color: #e8e1d5;
+  --el-border-color-light: #efe9de;
+  --el-border-color-lighter: #f5f1e9;
+  --el-border-radius-base: 5px;
+  --el-border-radius-small: 4px;
+
+  /* 项目自定义变量 */
+  --ink: #211d19;
+  --ink-2: #332d26;
+  --ink-3: #4a4239;
+  --paper: #f8f5ef;
+  --paper-2: #f1ebe0;
+  --cinnabar: #b23a2e;
+  --gold: #c6a664;
+  --muted: #948b80;
+  --line: #e8e1d5;
+
+  --serif: "Songti SC", "STSong", "SimSun", "Source Han Serif SC", "Noto Serif CJK SC", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --en: Georgia, "Times New Roman", serif;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--ink-2);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 输入框 ---------- */
+.el-input__wrapper {
+  background: #fdfcfa;
+  box-shadow: 0 0 0 1px var(--line) inset;
+  border-radius: 4px;
+  transition: box-shadow 0.25s, background 0.25s;
+}
+.el-input__wrapper:hover {
+  box-shadow: 0 0 0 1px #d9cfbf inset;
+}
+.el-input__wrapper.is-focus {
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--cinnabar) inset, 0 0 0 3px rgba(178, 58, 46, 0.08);
+}
+.el-input__inner {
+  color: var(--ink-2);
+}
+.el-input__inner::placeholder {
+  color: #b8afa4;
+}
+.el-textarea__inner {
+  background: #fdfcfa;
+  box-shadow: 0 0 0 1px var(--line) inset;
+  border-radius: 4px;
+  font-family: var(--sans);
+}
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px var(--cinnabar) inset, 0 0 0 3px rgba(178, 58, 46, 0.08);
+}
+
+/* ---------- 按钮 ---------- */
+.el-button--primary {
+  background: var(--cinnabar);
+  border-color: var(--cinnabar);
+  color: #fff;
+  border-radius: 4px;
+  letter-spacing: 1px;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.el-button--primary:hover,
+.el-button--primary:focus {
+  background: #9e3227;
+  border-color: #9e3227;
+}
+.el-button--primary:active {
+  background: #8c2b21;
+  border-color: #8c2b21;
+}
+.el-button--default {
+  border-color: var(--line);
+  color: var(--ink-2);
+  border-radius: 4px;
+}
+.el-button--default:hover {
+  background: var(--paper);
+  border-color: #d9cfbf;
+  color: var(--cinnabar);
+}
+
+/* ---------- 表格 ---------- */
+.el-table {
+  --el-table-border-color: #f0ebe2;
+  --el-table-header-bg-color: #fbf9f5;
+  --el-table-header-text-color: #4a4239;
+  --el-table-row-hover-bg-color: #fdfbf7;
+  --el-table-bg-color: #fff;
+  --el-table-tr-bg-color: #fff;
+  color: var(--ink-2);
+  font-size: 13px;
+  border-radius: 5px;
+}
+.el-table th.el-table__cell {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  background: #fbf9f5;
+  color: var(--ink-3);
+}
+.el-table td.el-table__cell {
+  padding: 11px 0;
+}
+.el-table .cell {
+  padding: 0 16px;
+}
+
+/* ---------- 分页 ---------- */
+.el-pagination {
+  --el-pagination-button-color: var(--ink-3);
+  --el-pagination-hover-color: var(--cinnabar);
+  --el-pagination-button-bg-color: #fff;
+  font-weight: 500;
+}
+.el-pagination .el-pager li.is-active {
+  background: var(--cinnabar);
+  color: #fff;
+}
+.el-pagination .el-pager li {
+  border-radius: 4px;
+}
+
+/* ---------- 弹窗 ---------- */
+.el-dialog {
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(33, 29, 25, 0.18);
+}
+.el-dialog__header {
+  border-bottom: 1px solid var(--line);
+  padding: 22px 26px 16px;
+  margin-right: 0 !important;
+}
+.el-dialog__title {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--ink);
+}
+.el-dialog__body {
+  padding: 26px;
+}
+.el-dialog__footer {
+  border-top: 1px solid var(--line);
+  padding: 16px 26px;
+}
+.el-dialog__headerbtn .el-dialog__close {
+  color: var(--muted);
+}
+
+/* ---------- 表单标签 ---------- */
+.el-form-item__label {
+  color: var(--ink-3);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- 下拉框 ---------- */
+.el-select-dropdown__item.is-selected {
+  color: var(--cinnabar);
+  font-weight: 600;
+}
+
+/* ---------- 消息提示 ---------- */
+.el-message {
+  border-radius: 5px;
+  box-shadow: 0 8px 24px rgba(33, 29, 25, 0.12);
+}

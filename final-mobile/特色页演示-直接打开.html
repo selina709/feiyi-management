@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>非遗展示端 · 特色页演示</title>
+<style>
+  :root{
+    --ink:#1c1917; --ink-2:#2b2724; --paper:#f6f1e7; --paper-2:#efe7d8;
+    --cinnabar:#b23a2e; --gold:#c9a961; --muted:#8c8174; --line:#ddd2bd;
+    --serif:"Songti SC","STSong","SimSun",serif;
+    --sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);background:#e9e2d4;color:var(--ink);min-height:100vh;
+    background-image:radial-gradient(circle at 20% 10%,rgba(201,169,97,.14),transparent 40%),
+                     radial-gradient(circle at 85% 80%,rgba(178,58,46,.09),transparent 45%);}
+  .top{max-width:1180px;margin:0 auto;padding:38px 30px 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .seal{width:46px;height:46px;background:var(--cinnabar);color:#fff;border-radius:5px;
+    display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:26px;
+    box-shadow:0 4px 14px rgba(178,58,46,.28)}
+  .brand h1{font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:2px}
+  .brand p{font-family:Georgia,serif;font-size:12px;letter-spacing:3px;color:var(--muted);margin-top:4px}
+  .hint{font-size:12px;color:var(--muted);text-align:right;line-height:1.7}
+  .hint b{color:var(--cinnabar);font-weight:600}
+
+  .tabs{max-width:1180px;margin:0 auto;padding:0 30px;display:flex;gap:8px;border-bottom:1px solid var(--line)}
+  .tab{padding:14px 26px;font-size:14px;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;
+    transition:.2s;user-select:none;font-family:var(--serif);letter-spacing:1px}
+  .tab:hover{color:var(--ink)}
+  .tab.on{color:var(--cinnabar);border-bottom-color:var(--cinnabar);font-weight:700}
+
+  .stage{max-width:1180px;margin:26px auto 60px;padding:0 30px;display:flex;gap:48px;align-items:flex-start;justify-content:center}
+  .intro{flex:1;max-width:430px;padding-top:34px}
+  .intro .kicker{font-family:Georgia,serif;font-size:12px;letter-spacing:4px;color:var(--cinnabar)}
+  .intro h2{font-family:var(--serif);font-size:42px;line-height:1.3;margin:14px 0 18px;letter-spacing:2px}
+  .intro h2 em{font-style:normal;color:var(--cinnabar)}
+  .intro .desc{font-size:14px;line-height:2;color:#5c534a;margin-bottom:22px}
+  .intro .pts{list-style:none}
+  .intro .pts li{padding:12px 0 12px 26px;position:relative;border-top:1px solid var(--line);font-size:13px;line-height:1.8;color:#5c534a}
+  .intro .pts li:before{content:"◆";position:absolute;left:2px;color:var(--gold);font-size:10px;top:14px}
+  .intro .pts li b{color:var(--ink);font-family:var(--serif);font-size:15px}
+  .intro .note{margin-top:20px;padding:14px 16px;background:rgba(255,255,255,.5);border-left:3px solid var(--gold);font-size:12px;line-height:1.8;color:#6d6357}
+
+  .phone{width:390px;height:780px;background:#111; border-radius:44px;padding:11px;flex:none;
+    box-shadow:0 30px 70px rgba(28,25,23,.32),0 0 0 2px #3a3531 inset;position:relative}
+  .screen{width:100%;height:100%;background:var(--paper);border-radius:34px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+  .statusbar{height:34px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-size:11px;color:#5c534a;background:var(--paper);z-index:3}
+  .navbar{flex:none;padding:12px 20px 14px;background:var(--paper);border-bottom:1px solid var(--line);z-index:3}
+  .navbar .zh{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:1px}
+  .navbar .en{font-family:Georgia,serif;font-size:9px;letter-spacing:3px;color:var(--muted);margin-top:2px}
+  .view{flex:1;overflow-y:auto;padding:18px 16px 24px;display:none}
+  .view.on{display:block}
+  .view::-webkit-scrollbar{width:0}
+
+  /* 图集 */
+  .gallery-head{font-family:var(--serif);font-size:15px;margin-bottom:4px}
+  .gallery-sub{font-size:11px;color:var(--muted);margin-bottom:16px}
+  .waterfall{columns:2;column-gap:10px}
+  .pic{break-inside:avoid;margin-bottom:10px;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.06);cursor:pointer}
+  .pic img{width:100%;display:block}
+  .pic .cap{padding:9px 10px 11px}
+  .pic .cap b{font-family:var(--serif);font-size:13px;display:block}
+  .pic .cap span{font-size:10px;color:var(--muted)}
+
+  /* 时间轴 */
+  .tl{position:relative;padding-left:28px}
+  .tl:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--cinnabar),var(--gold))}
+  .tl-item{position:relative;margin-bottom:18px}
+  .tl-item:before{content:"";position:absolute;left:-24px;top:14px;width:11px;height:11px;background:var(--paper);border:2px solid var(--cinnabar);border-radius:50%}
+  .era{font-family:var(--serif);font-size:17px;color:var(--cinnabar);font-weight:700}
+  .era small{font-family:var(--sans);font-size:10px;color:var(--muted);font-weight:400;margin-left:8px}
+  .tl-card{margin-top:8px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.06);display:flex;gap:10px;padding:9px;align-items:center}
+  .tl-card img{width:72px;height:62px;object-fit:cover;border-radius:6px;flex:none}
+  .tl-card b{font-family:var(--serif);font-size:13px;display:block;margin-bottom:4px}
+  .tl-card p{font-size:10px;color:var(--muted);line-height:1.6}
+
+  /* 数字人 */
+  .narr-stage{height:330px;background:linear-gradient(160deg,#2b2724,#1c1917);border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+  .narr-stage:after{content:"遗";position:absolute;font-family:var(--serif);font-size:210px;color:rgba(201,169,97,.06);top:10px;left:50%;transform:translateX(-50%)}
+  .narr-stage img{height:94%;width:auto;max-width:92%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 6px 16px rgba(0,0,0,.4))}
+  .narr-stage img.speaking{animation:breathe 2.2s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.012)}}
+  .narr-badge{position:absolute;z-index:2;bottom:12px;left:0;right:0;text-align:center}
+  .narr-badge b{font-family:var(--serif);color:#f6f1e7;font-size:13px;letter-spacing:2px}
+  .narr-badge span{display:block;font-size:10px;color:var(--gold);margin-top:3px}
+  .sec-title{font-family:var(--serif);font-size:15px;margin:20px 0 10px;padding-left:10px;border-left:3px solid var(--cinnabar)}
+  .topic{display:flex;align-items:center;gap:11px;padding:11px 12px;background:#fff;border-radius:9px;margin-bottom:8px;cursor:pointer;border:1px solid transparent;transition:.2s}
+  .topic.on{border-color:var(--cinnabar);background:#fffaf6}
+  .topic .no{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;flex:none;font-family:Georgia,serif}
+  .topic.on .no{background:var(--cinnabar)}
+  .topic .t{flex:1}
+  .topic .t b{font-family:var(--serif);font-size:13px;display:block}
+  .topic .t span{font-size:10px;color:var(--muted)}
+  .topic .play{font-size:12px;color:var(--cinnabar)}
+  .subtitle{margin-top:12px;padding:14px;background:#fff;border-radius:10px;border-left:3px solid var(--gold);min-height:110px}
+  .subtitle .lbl{font-size:10px;color:var(--muted);letter-spacing:2px;margin-bottom:8px}
+  .subtitle .txt{font-family:var(--serif);font-size:14px;line-height:1.95;color:var(--ink)}
+  .subtitle .cur{color:var(--cinnabar);animation:blink .7s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .ctrl{display:flex;gap:8px;margin-top:12px}
+  .ctrl button{flex:1;padding:12px;border:0;border-radius:8px;background:var(--cinnabar);color:#fff;font-size:13px;font-family:var(--serif);letter-spacing:2px;cursor:pointer}
+  .ctrl button.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+  .ai-note{font-size:10px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.7}
+
+  .lightbox{position:fixed;inset:0;background:rgba(20,18,16,.92);display:none;align-items:center;justify-content:center;z-index:99;flex-direction:column;gap:16px;cursor:pointer}
+  .lightbox.on{display:flex}
+  .lightbox img{max-width:86vw;max-height:80vh;object-fit:contain;border-radius:6px}
+  .lightbox p{color:#f6f1e7;font-family:var(--serif);font-size:16px;letter-spacing:2px}
+  @media(max-width:900px){.stage{flex-direction:column;align-items:center}.intro{max-width:600px;order:-1}.intro h2{font-size:32px}}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand">
+      <div class="seal">遗</div>
+      <div><h1>非遗展示端 · 特色页演示</h1><p>INTANGIBLE CULTURAL HERITAGE / MOBILE</p></div>
+    </div>
+    <div class="hint">这三个页面属于 <b>final-mobile</b>（uni-app 移动端），<br/>不在 PC 管理端里。正式运行需用 HBuilderX。</div>
+  </div>
+  <div class="tabs">
+    <div class="tab on" data-v="gallery">图集</div>
+    <div class="tab" data-v="timeline">时间轴</div>
+    <div class="tab" data-v="narrator">数字人讲解</div>
+  </div>
+
+  <div class="stage">
+    <div class="intro">
+      <div class="kicker" id="kicker">GALLERY</div>
+      <h2 id="title">让每一张影像<br/><em>成为技艺的注脚</em></h2>
+      <div class="desc" id="desc"></div>
+      <ul class="pts" id="pts"></ul>
+      <div class="note" id="note"></div>
+    </div>
+
+    <div class="phone">
+      <div class="screen">
+        <div class="statusbar"><span>9:41</span><span>●●●  ▰</span></div>
+        <div class="navbar"><div class="zh" id="navzh">非遗图集</div><div class="en" id="naven">HERITAGE GALLERY</div></div>
+
+        <!-- 图集 -->
+        <div class="view on" id="v-gallery">
+          <div class="gallery-head">非遗图集</div>
+          <div class="gallery-sub">四张 AIGC 生成图 · 点击查看大图</div>
+          <div class="waterfall" id="waterfall"></div>
+        </div>
+
+        <!-- 时间轴 -->
+        <div class="view" id="v-timeline">
+          <div class="gallery-head">传承时间轴</div>
+          <div class="gallery-sub">按年代梳理技艺脉络 · 演示数据</div>
+          <div class="tl" id="tl"></div>
+        </div>
+
+        <!-- 数字人 -->
+        <div class="view" id="v-narrator">
+          <div class="narr-stage">
+            <img id="narrImg" src="static/images/讲解员.png" alt="数字讲解员" />
+            <div class="narr-badge"><b id="narrName">小遗 · 数字讲解员</b><span id="narrStatus">点击下方开始讲解</span></div>
+          </div>
+          <div class="sec-title">选择讲解内容</div>
+          <div id="topics"></div>
+          <div class="subtitle"><div class="lbl">讲解字幕</div><div class="txt" id="typed">点击下方「开始讲解」播放…</div></div>
+          <div class="ctrl"><button id="btnPlay">开始讲解</button><button class="ghost" id="btnStop">停止</button></div>
+          <div class="ai-note">立绘为 AIGC 生成 · 文案来自 prompts.md · 语音由浏览器合成</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox"><img id="lbimg" src="" alt=""/><p id="lbcap"></p></div>
+
+<script>
+const pics=[
+  {name:'剪纸',file:'剪纸.png',era:'唐代',h:230,desc:'三千余年历史的民间艺术'},
+  {name:'皮影戏',file:'皮影戏.png',era:'汉代',h:280,desc:'人类非物质文化遗产代表作'},
+  {name:'油纸伞',file:'油纸伞.png',era:'宋代',h:255,desc:'数十道工序的手作技艺'},
+  {name:'苏绣',file:'苏绣.png',era:'清代',h:220,desc:'中国四大名绣之首'}
+];
+const wf=document.getElementById('waterfall');
+pics.forEach(p=>{
+  const d=document.createElement('div');d.className='pic';
+  d.innerHTML=`<img src="static/images/${p.file}" style="height:${p.h}px;object-fit:cover" loading="lazy" alt="${p.name}"/><div class="cap"><b>${p.name}</b><span>${p.era} · ${p.desc}</span></div>`;
+  d.onclick=()=>{document.getElementById('lbimg').src='static/images/'+p.file;document.getElementById('lbcap').textContent=p.name+' · '+p.desc;document.getElementById('lightbox').classList.add('on')};
+  wf.appendChild(d);
+});
+document.getElementById('lightbox').onclick=()=>document.getElementById('lightbox').classList.remove('on');
+
+const tlData=[
+  {era:'汉代',year:'公元前 202 — 公元 220',item:'皮影戏',p:'皮影戏.png',d:'白幕之后，以影为戏，2011 年入选人类非遗名录。'},
+  {era:'唐代',year:'公元 618 — 907',item:'剪纸',p:'剪纸.png',d:'剪刀在纸上生花，寄托对美好生活的向往。'},
+  {era:'宋代',year:'公元 960 — 1279',item:'油纸伞',p:'油纸伞.png',d:'制骨、糊纸、上油，一把伞承载团圆寓意。'},
+  {era:'清代',year:'公元 1636 — 1912',item:'苏绣',p:'苏绣.png',d:'劈丝成缕，针法细腻，名列四大名绣之首。'}
+];
+const tl=document.getElementById('tl');
+tlData.forEach(x=>{
+  const d=document.createElement('div');d.className='tl-item';
+  d.innerHTML=`<div class="era">${x.era}<small>${x.year}</small></div><div class="tl-card"><img src="static/images/${x.p}" loading="lazy" alt="${x.item}"/><div><b>${x.item}</b><p>${x.d}</p></div></div>`;
+  tl.appendChild(d);
+});
+
+const topics=[
+  {name:'剪纸艺术',era:'唐代 · 约20秒',image:'剪纸.webp',text:'剪纸艺术是中国最古老的民间艺术之一，距今已有三千多年历史。它通过剪刀在纸上剪出花纹图案，常用于节日装饰和民俗活动，寄托了人们对美好生活的向往。'},
+  {name:'皮影戏',era:'汉代 · 约22秒',image:'皮影戏.webp',text:'皮影戏又称影子戏，是中国民间传统戏剧形式。艺人在白色幕布后面操纵皮影人物，配合唱腔和音乐讲述故事，2011年入选人类非物质文化遗产代表作名录。'},
+  {name:'油纸伞',era:'宋代 · 约18秒',image:'油纸伞.webp',text:'油纸伞制作技艺流传千年，一把伞要经过制骨、糊纸、上油等数十道工序。它不仅是雨具，更承载着团圆与吉祥的美好寓意。'},
+  {name:'苏绣',era:'清代 · 约18秒',image:'苏绣.webp',text:'苏绣以针法细腻、色彩雅致著称，被誉为中国四大名绣之首。一根丝线劈成数十缕，绣出的花鸟猫蝶栩栩如生，尽显江南工艺之精妙。'}
+];
+const topicBox=document.getElementById('topics');
+const narrImg=document.getElementById('narrImg');
+const narrName=document.getElementById('narrName');
+let cur=0,timer=null,playing=false;
+topics.forEach((t,i)=>{
+  const d=document.createElement('div');d.className='topic'+(i===0?' on':'');
+  d.innerHTML=`<div class="no">${i+1}</div><div class="t"><b>${t.name}</b><span>${t.era}</span></div><div class="play">▶</div>`;
+  d.onclick=()=>{stop();cur=i;document.querySelectorAll('.topic').forEach((e,j)=>e.classList.toggle('on',j===i));document.getElementById('typed').textContent='已选择：'+t.name;};
+  topicBox.appendChild(d);
+});
+// 回到数字人立绘
+function showNarrator(){narrImg.src='static/images/讲解员.webp';narrName.textContent='小遗 · 数字讲解员';}
+// 切换到当前讲解的文物图
+function showArtifact(){narrImg.src='static/images/'+topics[cur].image;narrName.textContent=topics[cur].name;}
+function stop(){clearInterval(timer);playing=false;if('speechSynthesis' in window)window.speechSynthesis.cancel();narrImg.classList.remove('speaking');showNarrator();document.getElementById('narrStatus').textContent='已停止';document.getElementById('btnPlay').textContent='开始讲解';}
+document.getElementById('btnPlay').onclick=()=>{
+  if(playing)return;
+  playing=true;const text=topics[cur].text;let i=0;
+  document.getElementById('typed').textContent='';
+  showArtifact();
+  narrImg.classList.add('speaking');
+  document.getElementById('narrStatus').textContent='正在讲解…';
+  document.getElementById('btnPlay').textContent='讲解中…';
+  if('speechSynthesis' in window){
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=.95;window.speechSynthesis.speak(u);
+  }
+  timer=setInterval(()=>{
+    if(i>=text.length){clearInterval(timer);playing=false;narrImg.classList.remove('speaking');showNarrator();document.getElementById('narrStatus').textContent='讲解结束';document.getElementById('btnPlay').textContent='重新讲解';return;}
+    document.getElementById('typed').innerHTML=text.slice(0,++i)+'<span class="cur">|</span>';
+  },85);
+};
+document.getElementById('btnStop').onclick=stop;
+
+const meta={
+  gallery:{k:'GALLERY',t:'让每一张影像<br/><em>成为技艺的注脚</em>',nav:['非遗图集','HERITAGE GALLERY'],
+    d:'把 AIGC 生成的非遗配图做成双列瀑布流，点击可查看大图与简介。数据读取项目封面字段，不额外造表。',
+    pts:['<b>双列瀑布流</b> · 图片自适应排布，移动端原生体验','<b>点击放大</b> · 全屏预览大图，配技艺简介','<b>AIGC 素材</b> · 4 张图均为 AI 生成，已记入 prompts.md'],
+    n:'演示版用本地 PNG；正式版在 uni-app 中读取 /heritage 接口。'},
+  timeline:{k:'TIMELINE',t:'把千年技艺<br/><em>放进一条时间线</em>',nav:['传承时间轴','HERITAGE TIMELINE'],
+    d:'按年代分组展示非遗项目，从汉代皮影到清代苏绣，让传承脉络一眼可见。年代字段来自后端 era。',
+    pts:['<b>真实年代字段</b> · 后端 migrate_era.sql 新增 era 列','<b>历史顺序排序</b> · 汉→唐→宋→元→明→清→近代→当代','<b>接口驱动</b> · 读取 /eras 与 /heritage，不写死数据'],
+    n:'此处为演示数据；正式运行需先执行 migrate_era.sql，否则时间轴为空。'},
+  narrator:{k:'DIGITAL NARRATOR',t:'让讲解员<br/><em>替技艺开口说话</em>',nav:['数字人讲解','DIGITAL NARRATOR'],
+    d:'初始展示 AIGC 讲解员立绘；点击任一讲解项或「开始讲解」后，舞台自动切换为对应文物图，配合呼吸微动效、打字机字幕与语音。',
+    pts:['<b>立绘→文物图</b> · 开始讲解时舞台切换为当前技艺配图，停止后回到讲解员','<b>AIGC 素材</b> · 立绘与 4 张文物图均生成于 prompts.md 记录的那批素材','<b>打字机字幕</b> · 文案来自已有 AI 配音记录，切换项目字幕跟着换','<b>语音</b> · 正式版优先播放 static/audio 里的 MP3，缺失时回退设备语音合成'],
+    n:'答辩建议讲成「轻量数字讲解方案」，强调可解释、可落地，不说成真 3D 数字人。音频放进 static/audio/ 并以技艺名命名（如 剪纸艺术.mp3）即可自动播放。'}
+};
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===tab));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+    document.getElementById('v-'+tab.dataset.v).classList.add('on');
+    const m=meta[tab.dataset.v];
+    document.getElementById('kicker').textContent=m.k;
+    document.getElementById('title').innerHTML=m.t;
+    document.getElementById('navzh').textContent=m.nav[0];
+    document.getElementById('naven').textContent=m.nav[1];
+    document.getElementById('desc').textContent=m.d;
+    document.getElementById('pts').innerHTML=m.pts.map(p=>'<li>'+p+'</li>').join('');
+    document.getElementById('note').textContent=m.n;
+    stop();document.getElementById('typed').textContent='点击下方「开始讲解」播放…';
+  };
+});
+document.querySelector('.tab').click();
+</script>
+</body>
+</html>
