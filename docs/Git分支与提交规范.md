@@ -79,21 +79,33 @@ git merge --no-ff develop
 - 提交前自查：不提交 `node_modules/`、`dist/`、`.env`（含数据库密码）、Office 临时文件
 - 数据库密码通过环境变量 `DB_PASSWORD` 配置，见 `final-server/.env.example`
 
-## 四、远程仓库地址
+## 四、远程仓库地址（GitHub）
 
-> 【待填】推送到远程仓库后，把仓库地址写在这里，并填进实验报告的"Git 仓库地址"一栏。
+> 【待填仓库地址】推送成功后，把最终地址写在这里，并填进实验报告的"Git 仓库地址"一栏。
 
-推送步骤（以 Gitee 为例）：
+推送步骤：
 
 ```bash
-# 1. 在 Gitee 网页端创建空仓库，复制 HTTPS 地址
-# 2. 本地关联远程
-git remote add origin https://gitee.com/你的用户名/仓库名.git
+# 1. 在 github.com 网页端新建仓库（New repository）
+#    - Repository name：如 heritage-management
+#    - 不要勾选 README / .gitignore / LICENSE，保持完全空仓库
+#    - 复制仓库 HTTPS 地址，形如 https://github.com/用户名/仓库名.git
 
-# 3. 推送 main 和 develop
+# 2. 本地关联远程（在 D:/vue-work 目录下执行）
+git remote add origin https://github.com/你的用户名/仓库名.git
+
+# 3. 推送 main 和 develop 两个分支
 git push -u origin main
 git push origin develop
+
+# 4. 验证
+git remote -v
+git branch -r
 ```
+
+若 push 时提示登录，GitHub 已不支持账号密码，需用 Personal Access Token（个人访问令牌）：
+GitHub → Settings → Developer settings → Personal access tokens → 生成 token（勾选 repo 权限），
+在提示输入密码时粘贴 token 即可（token 全程复制，不要截图外传）。
 
 
 ## 五、本仓库提交历史示例
